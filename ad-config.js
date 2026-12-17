@@ -88,18 +88,35 @@ window.QINGJIAO_ADS = {
   if ((cfg.excludedDomains || []).indexOf(host) !== -1) return;
   var unit = (cfg.domains || {})[host];
   if (!unit || !unit.scriptSrc || !unit.containerId) return;
-  var target = document.querySelector('.ad-slot[data-slot="' + (unit.preferredSlot || 'mid') + '"]')
-    || document.querySelector('.ad-slot[data-slot="' + (unit.fallbackSlot || 'bottom') + '"]')
-    || document.querySelector('.ad-slot');
-  if (!target || document.getElementById(unit.containerId)) return;
-  target.classList.add('active');
-  var box = document.createElement('div');
-  box.id = unit.containerId;
-  target.appendChild(box);
-  var s = document.createElement('script');
-  s.async = true;
-  s.setAttribute('fetchpriority', 'high');
-  s.setAttribute('data-cfasync', 'false');
-  s.src = unit.scriptSrc;
-  target.appendChild(s);
+  function mount(){
+    if (document.getElementById(unit.containerId)) return true;
+    var target = document.querySelector('.ad-slot[data-slot="' + (unit.preferredSlot || 'mid') + '"]')
+      || document.querySelector('.ad-slot[data-slot="' + (unit.fallbackSlot || 'bottom') + '"]')
+      || document.querySelector('.ad-slot');
+    if (!target) return false;
+    target.classList.add('active');
+    var box = document.createElement('div');
+    box.id = unit.containerId;
+    target.appendChild(box);
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('fetchpriority', 'high');
+    s.setAttribute('data-cfasync', 'false');
+    s.src = unit.scriptSrc;
+    target.appendChild(s);
+    return true;
+  }
+  if (mount()) return;
+  var obs = null;
+  function tryMount(){
+    if (mount() && obs) { obs.disconnect(); obs = null; }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tryMount, { once: true });
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    obs = new MutationObserver(tryMount);
+    obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
+    setTimeout(function(){ if (obs) { obs.disconnect(); obs = null; } }, 15000);
+  }
 })();
