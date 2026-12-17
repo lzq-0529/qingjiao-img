@@ -49,6 +49,30 @@ window.QINGJIAO_ADS = {
       "fallbackSlot": "bottom",
       "scriptSrc": "https://bauval.org/21/97dee87f36f961f6dbfdc6cb39a4fb6a",
       "containerId": "container-97dee87f36f961f6dbfdc6cb39a4fb6a"
+    },
+    "img.qingjiaolab.com": {
+      "websiteId": 6287418,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/01718cb2ce24c40661f62d042da430a2",
+      "containerId": "container-01718cb2ce24c40661f62d042da430a2"
+    },
+    "draw.qingjiaolab.com": {
+      "websiteId": 6287420,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/b9d1047fab20827368a06c26bbd9f600",
+      "containerId": "container-b9d1047fab20827368a06c26bbd9f600"
+    },
+    "cyber.qingjiaolab.com": {
+      "websiteId": 6287421,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/d04f7e1d480c9a6fab1ce175800249c5",
+      "containerId": "container-d04f7e1d480c9a6fab1ce175800249c5"
     }
   },
   "excludedDomains": [
